@@ -1,0 +1,374 @@
+/* =========================
+2 VARIÁVEIS
+3 ========================= */
+4 /* Define variáveis globais para cores, espaçamentos e bordas */
+5 :root {
+6 --primary-color: #1e90ff; /* Cor principal do sistema */
+7 --secondary-color: #e3f2fd; /* Cor secundária (fundos leves) */
+8 --dark-color: #222; /* Cor escura para footer */
+9 --text-color: #333; /* Cor padrão de texto */
+10 --bg-color: #f4f4f4; /* Cor de fundo da página */
+11
+12 --spacing: 15px; /* Espaçamento padrão */
+13 --radius: 8px; /* Borda arredondada padrão */
+14 }
+15
+16
+17 /* =========================
+18 RESET
+19 ========================= */
+20 /* Remove margens e paddings padrão do navegador */
+21 * {
+22 margin: 0;
+23 padding: 0;
+24 box-sizing: border-box; /* Inclui padding e border no cálculo do tamanho */
+25 }
+26
+27
+28 /* =========================
+29 BASE
+30 ========================= */
+31 /* Estilo geral do corpo da página */
+32 body {
+33 font-family: Arial, sans-serif;
+34 background-color: var(--bg-color);
+35 color: var(--text-color);
+36 }
+37
+38
+39 /* =========================
+40 HEADER
+41 ========================= */
+42 /* Cabeçalho fixo no topo */
+43 .header {
+44 background-color: var(--primary-color);
+45 color: white;
+46 padding: 15px;
+47 position: fixed; /* Fixa no topo */
+48 width: 100%;
+49 top: 0;
+50 z-index: 1000; /* Garante que fique acima dos outros elementos */
+51 }
+52
+53 /* MENU DE NAVEGAÇÃO */
+54 .nav-menu ul {
+55 display: flex; /* Layout horizontal */
+56 justify-content: center; /* Centraliza */
+57 list-style: none; /* Remove marcadores */
+58 flex-wrap: wrap; /* Quebra linha se necessário */
+59 }
+60
+61 .nav-menu a {
+62 color: white;
+63 text-decoration: none;
+64 margin: 0 10px;
+65 transition: 0.3s;
+66 }
+67
+68 /* Efeito ao passar o mouse */
+69 .nav-menu a:hover {
+70 opacity: 0.7;
+71 }
+72
+73 /* Compensa o header fixo */
+
+74 main {
+75 margin-top: 100px;
+76 }
+77
+78
+79 /* =========================
+80 BANNER
+81 ========================= */
+82 /* Área de destaque da página */
+83 .banner {
+84 background-color: var(--secondary-color);
+85 padding: 20px;
+86 margin: 10px;
+87 border-radius: var(--radius);
+88 text-align: center;
+89 animation: fadeIn 1s ease-in; /* Animação de entrada */
+90 }
+91
+92
+93 /* =========================
+94 PRODUTOS
+95 ========================= */
+96 .products {
+97 padding: 20px;
+98 }
+99
+100 /* Título centralizado */
+101 .products h2 {
+102 text-align: center;
+103 margin-bottom: 20px;
+104 }
+105
+106 /* GRID RESPONSIVO DE PRODUTOS */
+107 #product-list {
+108 display: grid;
+109
+110 /* Cria colunas automáticas responsivas */
+111 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+112
+113 gap: 20px; /* Espaçamento entre cards */
+114 }
+115
+116 /* CARD DO PRODUTO */
+117 .product-card {
+118 background-color: white;
+119 padding: 15px;
+120 border-radius: var(--radius);
+121 text-align: center;
+122
+123 /* Efeito visual */
+124 transition: transform 0.3s, box-shadow 0.3s;
+125 }
+126
+127 /* Efeito ao passar o mouse */
+128 .product-card:hover {
+129 transform: translateY(-5px);
+130 box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+131 }
+132
+133 /* IMAGEM DO PRODUTO */
+134 .product-card img {
+135 width: 100%;
+136 max-width: 200px;
+137 height: auto;
+138 margin-bottom: 10px;
+139 }
+140
+141 /* BOTÃO */
+142 .product-card button {
+143 background-color: var(--primary-color);
+144 color: white;
+145 border: none;
+146 padding: 10px;
+
+147 border-radius: var(--radius);
+148 cursor: pointer;
+149 }
+150
+151 .product-card button:hover {
+152 opacity: 0.8;
+153 }
+154
+155
+156 /* =========================
+157 CARRINHO
+158 ========================= */
+159 /* Container do carrinho principal */
+160 .cart {
+161 background-color: white;
+162 padding: 20px;
+163 margin: 20px auto;
+164 border-radius: var(--radius);
+165 max-width: 500px; /* Centraliza com largura limitada */
+166 }
+167
+168 /* Itens do carrinho */
+169 #cart-list li {
+170 display: flex;
+171 justify-content: space-between;
+172 margin-bottom: 10px;
+173 }
+174
+175
+176 /* =========================
+177 MINI CARRINHO
+178 ========================= */
+179 /* Ícone fixo no topo */
+180 .mini-cart {
+181 position: fixed;
+182 top: 15px;
+183 right: 20px;
+184 background: white;
+185 padding: 8px 12px;
+186 border-radius: 20px;
+187 cursor: pointer;
+188 z-index: 2000;
+189 box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+190 }
+191
+192 /* Contador de itens */
+193 #cart-count {
+194 background: red;
+195 color: white;
+196 border-radius: 50%;
+197 padding: 2px 6px;
+198 margin-left: 5px;
+199 }
+200
+201 /* Dropdown do mini carrinho */
+202 .mini-cart-dropdown {
+203 display: none; /* Oculto inicialmente */
+204 position: absolute;
+205 top: 40px;
+206 right: 0;
+207 width: 220px;
+208 background: white;
+209 border-radius: var(--radius);
+210 padding: 10px;
+211 box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+212 color: var(--text-color);
+213 }
+214
+215 /* Mostra ao passar o mouse */
+216 .mini-cart:hover .mini-cart-dropdown {
+217 display: block;
+218 }
+219
+
+220 /* Lista interna */
+221 .mini-cart-dropdown ul {
+222 list-style: none;
+223 padding: 0;
+224 max-height: 150px;
+225 overflow-y: auto; /* Scroll se necessário */
+226 }
+227
+228
+229 /* =========================
+230 SOBRE
+231 ========================= */
+232 .about {
+233 padding: 20px;
+234 }
+235
+236 /* Container flexível */
+237 .about-content {
+238 display: flex;
+239 flex-direction: column; /* Empilhado vertical */
+240 gap: 20px;
+241 }
+242
+243 /* Cards internos */
+244 .promo-video,
+245 .location {
+246 background: white;
+247 padding: 20px;
+248 border-radius: var(--radius);
+249 text-align: center;
+250 box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+251 }
+252
+253 /* Textos centralizados */
+254 .about-title,
+255 .about-text {
+256 text-align: center;
+257 }
+258
+259
+260 /* =========================
+261 CONTATO
+262 ========================= */
+263 /* Container principal */
+264 .contact {
+265 display: flex;
+266 flex-direction: column;
+267 align-items: center;
+268 gap: 20px;
+269 padding: 20px;
+270 }
+271
+272 /* Cards do formulário e tarefas */
+273 .contact form,
+274 .todo {
+275 background: white;
+276 padding: 20px;
+277 border-radius: var(--radius);
+278 box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+279 width: 100%;
+280 max-width: 400px;
+281 }
+282
+283 /* FORMULÁRIO */
+284 .contact form {
+285 display: flex;
+286 flex-direction: column;
+287 gap: 10px;
+288 }
+289
+290 .contact input {
+291 padding: 10px;
+292 border-radius: var(--radius);
+
+293 border: 1px solid #ccc;
+294 }
+295
+296 .contact button {
+297 background-color: var(--primary-color);
+298 color: white;
+299 border: none;
+300 padding: 10px;
+301 border-radius: var(--radius);
+302 cursor: pointer;
+303 }
+304
+305 .contact button:hover {
+306 opacity: 0.8;
+307 }
+308
+309 /* LISTA DE TAREFAS */
+310 .todo {
+311 display: flex;
+312 flex-direction: column;
+313 gap: 10px;
+314 text-align: center;
+315 }
+316
+317 .todo input {
+318 padding: 10px;
+319 border-radius: var(--radius);
+320 border: 1px solid #ccc;
+321 }
+322
+323 .todo button {
+324 background-color: var(--primary-color);
+325 color: white;
+326 border: none;
+327 padding: 10px;
+328 border-radius: var(--radius);
+329 cursor: pointer;
+330 }
+331
+332 /* Lista de tarefas */
+333 #lista-tarefas {
+334 list-style: none;
+335 padding: 0;
+336 }
+337
+338 #lista-tarefas li {
+339 background: var(--secondary-color);
+340 padding: 8px;
+341 border-radius: var(--radius);
+342 }
+343
+344
+345 /* =========================
+346 FOOTER
+347 ========================= */
+348 footer {
+349 background-color: var(--dark-color);
+350 color: white;
+351 text-align: center;
+352 padding: 20px;
+353 }
+354
+355
+356 /* =========================
+357 ANIMAÇÃO
+358 ========================= */
+359 /* Animação de entrada suave */
+360 @keyframes fadeIn {
+361 from {
+362 opacity: 0;
+363 transform: translateY(10px);
+364 }
+365 to {
+
+366 opacity: 1;
+367 transform: translateY(0);
+368 }
+369 }

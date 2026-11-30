@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+2 <html lang="pt-BR">
+3
+4 <head>
+5 <!-- Define codificação de caracteres para suportar acentuação -->
+6 <meta charset="UTF-8">
+7
+8 <!-- Responsividade: adapta layout para diferentes dispositivos -->
+9 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+10
+11 <!-- Importação de folha de estilos externa -->
+12 <link rel="stylesheet" href="style.css">
+13
+14 <!-- Título exibido na aba do navegador -->
+15 <title>Minha Loja Online</title>
+16 </head>
+17
+18 <body>
+19
+20 <!-- Cabeçalho principal da aplicação -->
+21 <header class="header">
+22
+23 <!-- Título da loja -->
+24 <h1>Minha Loja Online</h1>
+25
+26 <!-- Menu de navegação com links internos (âncoras) -->
+27 <nav class="nav-menu">
+28 <ul>
+29 <li><a href="#home">Home</a></li>
+30 <li><a href="#produtos">Produtos</a></li>
+31 <li><a href="#contato">Contato</a></li>
+32 </ul>
+33 </nav>
+34
+35 <!-- Mini carrinho fixo no topo -->
+36 <div class="mini-cart">
+37
+38 <!-- Ícone do carrinho -->
+39 <span>🛒</span>
+40
+41 <!-- Contador de itens (atualizado via JavaScript) -->
+42 <span id="cart-count">0</span>
+43
+44 <!-- Dropdown do mini carrinho -->
+45 <div class="mini-cart-dropdown" id="mini-cart-dropdown">
+46
+47 <!-- Lista de produtos adicionados -->
+48 <ul id="mini-cart-list"></ul>
+49
+50 <!-- Total do carrinho -->
+51 <p id="mini-total">Total: R$ 0</p>
+52 </div>
+53 </div>
+54 </header>
+55
+56 <!-- Conteúdo principal -->
+57 <main id="home">
+58
+59 <!-- Banner promocional -->
+60 <section class="banner" aria-label="Destaque principal">
+61 <h2>Promoções Imperdíveis</h2>
+62 <p>Os melhores produtos com os melhores preços!</p>
+63 </section>
+64
+65 <!-- Seção de produtos (renderização dinâmica via JavaScript) -->
+66 <section id="produtos" class="products">
+67 <h2>Produtos</h2>
+68
+69 <!-- Container onde os produtos são inseridos dinamicamente -->
+70 <div id="product-list"></div>
+71 </section>
+72
+
+73 <!-- Carrinho principal -->
+74 <section class="cart">
+75 <h2>Carrinho</h2>
+76
+77 <!-- Lista de itens do carrinho -->
+78 <ul id="cart-list"></ul>
+79
+80 <!-- Valor total -->
+81 <p id="total">Total: R$ 0</p>
+82
+83 <!-- Botão de finalização da compra -->
+84 <button id="finalizar-compra">Finalizar Compra</button>
+85
+86 <!-- Mensagem de feedback (sucesso/erro) -->
+87 <p id="mensagem-compra"></p>
+88 </section>
+89
+90 <!-- Exemplo de produtos estáticos (comentado pois o projeto usa renderização
+
+dinâmica)
+
+91 <section class="products">
+92 ...
+93 </section>
+94 -->
+95
+96 <!-- Seção "Sobre a loja" -->
+97 <section id="sobre" class="about">
+98
+99 <!-- Container flexível para vídeo e localização -->
+100 <div class="about-content">
+101
+102 <!-- Vídeo institucional -->
+103 <section class="promo-video">
+104 <h2>Conheça nossa loja</h2>
+105
+106 <!-- Elemento de vídeo nativo -->
+107 <video controls width="500">
+108 <source src="img/video.mp4" type="video/mp4">
+109 Seu navegador não suporta vídeo.
+110 </video>
+111 </section>
+112
+113 <!-- Localização e conteúdo externo -->
+114 <section class="location">
+115 <h3>Nossa Localização</h3>
+116
+117 <!-- Vídeo externo via iframe -->
+118 <iframe src=
+
+"https://www.youtube.com/embed/a4cA0ET9DRY?si=WXRjD9ngmuBGpHN7"
+
+119 width="300" height="200" title="Vídeo externo">
+120 </iframe>
+121
+122 <!-- Mapa incorporado -->
+123 <iframe
+124 src="https://www.google.com/maps/embed?pb=..."
+125 width="300" height="200"
+126 style="border:0;"
+127 allowfullscreen=""
+128 loading="lazy"
+129 referrerpolicy="no-referrer-when-downgrade"
+130 title="Maps">
+131 </iframe>
+132 </section>
+133 </div>
+134
+135 <!-- Texto institucional -->
+136 <h2 class="about-title">Sobre a Loja</h2>
+137 <p class="about-text">
+138 Somos uma loja dedicada a oferecer produtos de qualidade com os
+
+melhores preços.
+
+139 </p>
+140 </section>
+141
+
+142 <!-- Seção de contato -->
+143 <section id="contato" class="contact">
+144
+145 <h2>Contato</h2>
+146
+147 <!-- Formulário (validação via JavaScript) -->
+148 <form id="formulario">
+149 <input type="text" id="nome" placeholder="Nome">
+150 <input type="email" id="email" placeholder="Email">
+151 <button type="submit">Enviar</button>
+152 </form>
+153
+154 <!-- Mensagem de retorno do formulário -->
+155 <p id="mensagem"></p>
+156
+157 <!-- Lista de tarefas (exercício prático com DOM) -->
+158 <section class="todo">
+159 <h2>Lista de Tarefas</h2>
+160
+161 <!-- Campo de entrada -->
+162 <input type="text" id="nova-tarefa" placeholder="Digite uma tarefa">
+163
+164 <!-- Botão para adicionar tarefa -->
+165 <button id="adicionar">Adicionar</button>
+166
+167 <!-- Lista dinâmica -->
+168 <ul id="lista-tarefas"></ul>
+169 </section>
+170
+171 </section>
+172 </main>
+173
+174 <!-- Rodapé -->
+175 <footer>
+176 <p>&copy; 2026 Minha Loja Online</p>
+177 </footer>
+178
+179 <!-- Script JS carregado ao final para garantir que o DOM já esteja pronto -->
+180 <script src="script.js"></script>
+181
+182 </body>
+183
+184 </html>
